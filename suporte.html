@@ -4,19 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Suporte | DOACÃO</title>
+    <title> Suporte | DOACÃO</title>
 
-    <link rel="stylesheet" href="styles.css">
-    <link rel="icon" type="image/png" href="logo.png">
-
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="css/suporte.css">
+    <link rel="icon" type="image/png" href="img/logo.png">
 </head>
-<body class="pagina-suporte">
+
+<body>
 
     <!-- Cabeçalho -->
     <header class="topbar">
-        <a class="brand" href="index.html">
-          <img src="img/logo.png" alt="Logo DOACão" class="brand-logo">
+        <a class="brand" href="#inicio">
+         <img src="img/logo.png" alt="Logo DOAÇÃO" class="brand-logo">
 
             
 
@@ -74,7 +73,7 @@
                 <div class="paw-circle">🐾</div>
 
                 <div class="pet-card">
-                   <img src="img/Auberto.png" alt="Logo DOAÇÃO" class="brand-logo">
+                   <img src="/img/Auberto.png" alt="Logo DOAÇÃO" class="brand-logo">
 
                     <strong>Todo cão faz a diferença!</strong>
 
@@ -286,5 +285,78 @@
         </small>
 
     </footer>
+
+    <!-- Funcionalidade da pesquisa -->
+    <script>
+        const form = document.querySelector("#search-form");
+        const input = document.querySelector("#search-input");
+
+        const questions = [
+            ...document.querySelectorAll(".faq-item")
+        ];
+
+        const cards = [
+            ...document.querySelectorAll(".help-card")
+        ];
+
+        const noResults = document.querySelector("#no-results");
+
+        function filterHelp(term) {
+            const query = term.trim().toLocaleLowerCase("pt-BR");
+
+            let visibleQuestions = 0;
+
+            questions.forEach((item) => {
+                const text = (
+                    item.innerText + " " +
+                    (item.dataset.keywords || "")
+                ).toLocaleLowerCase("pt-BR");
+
+                const match = !query || text.includes(query);
+
+                item.hidden = !match;
+
+                if (match) {
+                    visibleQuestions++;
+                }
+            });
+
+            cards.forEach((card) => {
+                const text = (
+                    card.innerText + " " +
+                    (card.dataset.keywords || "")
+                ).toLocaleLowerCase("pt-BR");
+
+                card.hidden = Boolean(query) && !text.includes(query);
+            });
+
+            noResults.hidden = visibleQuestions > 0;
+
+            document.querySelector("#faq").scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            filterHelp(input.value);
+        });
+
+        input.addEventListener("input", () => {
+            if (!input.value.trim()) {
+                questions.forEach((item) => {
+                    item.hidden = false;
+                });
+
+                cards.forEach((card) => {
+                    card.hidden = false;
+                });
+
+                noResults.hidden = true;
+            }
+        });
+    </script>
+
 </body>
 </html>
