@@ -6,11 +6,9 @@
 const janelaCarrossel = document.querySelector(".janela-carrossel");
 
 if (janelaCarrossel) {
-
     const trilho = janelaCarrossel.querySelector(".trilho-carrossel");
 
     if (trilho) {
-
         const cartoes = Array.from(trilho.children);
         const botaoAnterior = document.querySelector(".seta-carrossel.anterior");
         const botaoProximo = document.querySelector(".seta-carrossel.proximo");
@@ -21,12 +19,7 @@ if (janelaCarrossel) {
         let quantidadeVisivel = 3;
 
         function atualizarCarrossel() {
-
             if (cartoes.length === 0) return;
-
-            const larguraCartao = cartoes[0].getBoundingClientRect().width;
-            const estilosTrilho = getComputedStyle(trilho);
-            const espacamento = parseFloat(estilosTrilho.gap) || 0;
 
             if (window.innerWidth <= 560) {
                 quantidadeVisivel = 1;
@@ -35,6 +28,10 @@ if (janelaCarrossel) {
             } else {
                 quantidadeVisivel = 3;
             }
+
+            const larguraCartao = cartoes[0].getBoundingClientRect().width;
+            const estilosTrilho = getComputedStyle(trilho);
+            const espacamento = parseFloat(estilosTrilho.gap) || 0;
 
             const ultimaPosicao = Math.max(
                 0,
@@ -53,7 +50,6 @@ if (janelaCarrossel) {
         }
 
         function proximoAnimal() {
-
             const ultimaPosicao = Math.max(
                 0,
                 cartoes.length - quantidadeVisivel
@@ -65,7 +61,6 @@ if (janelaCarrossel) {
         }
 
         function animalAnterior() {
-
             const ultimaPosicao = Math.max(
                 0,
                 cartoes.length - quantidadeVisivel
@@ -77,7 +72,6 @@ if (janelaCarrossel) {
         }
 
         function iniciarRotacao() {
-
             clearInterval(intervaloCarrossel);
 
             if (cartoes.length > quantidadeVisivel) {
@@ -111,76 +105,112 @@ if (janelaCarrossel) {
 
 
 // ==========================================
-// 2. PRÉ-VISUALIZAÇÃO DA FOTO DO ANIMAL
+// 2. FUNÇÃO PARA PRÉ-VISUALIZAR FOTOS
 // ==========================================
 
+function configurarPreview(campo, imagem, texto) {
+    if (!campo || !imagem || !texto) return;
+
+    campo.addEventListener("change", function() {
+        const arquivo = campo.files[0];
+
+        if (!arquivo) {
+            imagem.removeAttribute("src");
+            imagem.style.display = "none";
+            texto.style.display = "block";
+            return;
+        }
+
+        if (!arquivo.type.startsWith("image/")) {
+            alert("Selecione um arquivo de imagem válido.");
+
+            campo.value = "";
+            imagem.removeAttribute("src");
+            imagem.style.display = "none";
+            texto.style.display = "block";
+            return;
+        }
+
+        const leitor = new FileReader();
+
+        leitor.onload = function() {
+            imagem.src = leitor.result;
+            imagem.style.display = "block";
+            texto.style.display = "none";
+        };
+
+        leitor.onerror = function() {
+            alert("Não foi possível carregar a imagem.");
+        };
+
+        leitor.readAsDataURL(arquivo);
+    });
+}
+
+
+// Pré-visualização da foto do animal
 const campoFoto = document.querySelector("#foto-animal");
 const previewFoto = document.querySelector("#preview-foto");
 const textoPreview = document.querySelector("#texto-preview");
 
-if (campoFoto && previewFoto && textoPreview) {
-
-    campoFoto.addEventListener("change", function() {
-
-        const arquivo = campoFoto.files[0];
-
-        if (arquivo && arquivo.type.startsWith("image/")) {
-
-            const leitor = new FileReader();
-
-            leitor.onload = function() {
-                previewFoto.src = leitor.result;
-                previewFoto.style.display = "block";
-                textoPreview.style.display = "none";
-            };
-
-            leitor.readAsDataURL(arquivo);
-
-        } else {
-
-            previewFoto.removeAttribute("src");
-            previewFoto.style.display = "none";
-            textoPreview.style.display = "block";
-        }
-    });
-}
+configurarPreview(campoFoto, previewFoto, textoPreview);
 
 
-// ==========================================
-// 3. PRÉ-VISUALIZAÇÃO DA FOTO DO ITEM
-// ==========================================
-
+// Pré-visualização da foto do item
 const fotoItem = document.querySelector("#foto-item");
 const previewItem = document.querySelector("#preview-item");
 const textoPreviewItem = document.querySelector("#texto-preview-item");
 
-if (fotoItem && previewItem && textoPreviewItem) {
+configurarPreview(fotoItem, previewItem, textoPreviewItem);
 
-    fotoItem.addEventListener("change", function() {
 
-        const arquivo = fotoItem.files[0];
+// ==========================================
+// 3. FUNÇÕES AUXILIARES
+// ==========================================
 
-        if (arquivo && arquivo.type.startsWith("image/")) {
+function lerLocalStorage(chave) {
+    try {
+        const dados = JSON.parse(localStorage.getItem(chave));
+        return Array.isArray(dados) ? dados : [];
+    } catch (erro) {
+        console.error("Erro ao ler o armazenamento:", erro);
+        return [];
+    }
+}
 
-            const leitor = new FileReader();
+function mostrarMensagem(elemento, texto, sucesso) {
+    if (!elemento) return;
 
-            leitor.onload = function() {
-                previewItem.src = leitor.result;
-                previewItem.style.display = "block";
-                textoPreviewItem.style.display = "none";
-            };
+    elemento.textContent = texto;
+    elemento.style.color = sucesso ? "#3F6748" : "#B3261E";
+}
 
-            leitor.readAsDataURL(arquivo);
+function lerFoto(arquivo) {
+    return new Promise(function(resolve, reject) {
+        const leitor = new FileReader();
 
-        } else {
+        leitor.onload = function() {
+            resolve(leitor.result);
+        };
 
-            previewItem.removeAttribute("src");
-            previewItem.style.display = "none";
-            textoPreviewItem.style.display = "block";
-        }
+        leitor.onerror = function() {
+            reject(new Error("Não foi possível ler a imagem."));
+        };
+
+        leitor.readAsDataURL(arquivo);
     });
 }
 
+function limparPreview(imagem, texto) {
+    if (imagem) {
+        imagem.removeAttribute("src");
+        imagem.style.display = "none";
+    }
+
+    if (texto) {
+        texto.style.display = "block";
+    }
+}
 
 
 // ==========================================
@@ -195,11 +225,8 @@ const mensagem = document.querySelector("#mensagem-cadastro");
 
 if (formularioAnimal && mensagem && campoFoto) {
 
-    formularioAnimal.addEventListener("submit", function(event) {
-
+    formularioAnimal.addEventListener("submit", async function(event) {
         event.preventDefault();
-
-        // Verifica se todos os campos obrigatórios foram preenchidos
 
         if (!formularioAnimal.checkValidity()) {
             formularioAnimal.reportValidity();
@@ -208,115 +235,163 @@ if (formularioAnimal && mensagem && campoFoto) {
 
         const arquivo = campoFoto.files[0];
 
-        // Verifica se existe uma foto válida
-
         if (!arquivo || !arquivo.type.startsWith("image/")) {
-
-            mensagem.textContent =
-                "Selecione uma imagem válida do animal.";
-
-            mensagem.style.color = "#B3261E";
+            mostrarMensagem(
+                mensagem,
+                "Selecione uma imagem válida do animal.",
+                false
+            );
             return;
         }
-
-        // Limite de tamanho da foto: 1,5 MB
-        // O localStorage possui espaço limitado.
 
         const tamanhoMaximo = 1.5 * 1024 * 1024;
 
         if (arquivo.size > tamanhoMaximo) {
-
-            mensagem.textContent =
-                "A imagem deve ter no máximo 1,5 MB.";
-
-            mensagem.style.color = "#B3261E";
+            mostrarMensagem(
+                mensagem,
+                "A imagem deve ter no máximo 1,5 MB.",
+                false
+            );
             return;
         }
 
-        // Lê a imagem e transforma em texto
-
-        const leitor = new FileReader();
-
-        leitor.onload = function() {
-
-            // Captura os dados preenchidos no formulário
+        try {
+            const foto = await lerFoto(arquivo);
 
             const novoAnimal = {
-                id: Date.now(),
-                nome: document.querySelector("#nome").value,
+                id: Date.now() + Math.random(),
+                nome: document.querySelector("#nome").value.trim(),
                 especie: document.querySelector("#especie").value,
                 idade: document.querySelector("#idade").value,
                 sexo: document.querySelector("#sexo").value,
                 porte: document.querySelector("#porte").value,
-                cidade: document.querySelector("#cidade").value,
-                saude: document.querySelector("#saude").value,
-                descricao: document.querySelector("#descricao").value,
-                contato: document.querySelector("#contato").value,
-                foto: leitor.result
+                cidade: document.querySelector("#cidade").value.trim(),
+                saude: document.querySelector("#saude").value.trim(),
+                descricao: document.querySelector("#descricao").value.trim(),
+                contato: document.querySelector("#contato").value.trim(),
+                foto: foto
             };
 
-            try {
+            const animais = lerLocalStorage("animaisDOACAO");
 
-                // Recupera os animais já cadastrados
+            animais.push(novoAnimal);
 
-                let animais = JSON.parse(
-                    localStorage.getItem("animaisDOACAO")
-                ) || [];
+            localStorage.setItem(
+                "animaisDOACAO",
+                JSON.stringify(animais)
+            );
 
-                // Adiciona o novo animal
+            mostrarMensagem(
+                mensagem,
+                "Animal cadastrado com sucesso! 🐾",
+                true
+            );
 
-                animais.push(novoAnimal);
+            formularioAnimal.reset();
+            limparPreview(previewFoto, textoPreview);
 
-                // Salva novamente no navegador
+        } catch (erro) {
+            mostrarMensagem(
+                mensagem,
+                "Não foi possível salvar o animal. Verifique o espaço disponível no navegador.",
+                false
+            );
 
-                localStorage.setItem(
-                    "animaisDOACAO",
-                    JSON.stringify(animais)
-                );
-
-                mensagem.textContent =
-                    "Animal cadastrado com sucesso! 🐾";
-
-                mensagem.style.color = "#3F6748";
-
-                // Limpa o formulário
-
-                formularioAnimal.reset();
-
-                // Limpa a pré-visualização da foto
-
-                previewFoto.removeAttribute("src");
-                previewFoto.style.display = "none";
-                textoPreview.style.display = "block";
-
-            } catch (erro) {
-
-                mensagem.textContent =
-                    "Não foi possível salvar o cadastro. Verifique o espaço disponível no navegador.";
-
-                mensagem.style.color = "#B3261E";
-
-                console.error("Erro ao salvar animal:", erro);
-            }
-        };
-
-        leitor.onerror = function() {
-
-            mensagem.textContent =
-                "Não foi possível carregar a foto do animal.";
-
-            mensagem.style.color = "#B3261E";
-        };
-
-        leitor.readAsDataURL(arquivo);
+            console.error("Erro ao cadastrar animal:", erro);
+        }
     });
 }
 
+
 // ==========================================
-// 5. CENTRAL DE SUPORTE DOACÃO
+// 5. CADASTRO E ARMAZENAMENTO DOS ITENS
 // ==========================================
 
-// Capturando os elementos HTML
+const formularioItens = document.querySelector("#formulario-itens");
+const mensagemItens = document.querySelector("#mensagem-itens");
+
+if (formularioItens && mensagemItens && fotoItem) {
+
+    formularioItens.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        if (!formularioItens.checkValidity()) {
+            formularioItens.reportValidity();
+            return;
+        }
+
+        const arquivo = fotoItem.files[0];
+
+        if (!arquivo || !arquivo.type.startsWith("image/")) {
+            mostrarMensagem(
+                mensagemItens,
+                "Selecione uma imagem válida do item.",
+                false
+            );
+            return;
+        }
+
+        const tamanhoMaximo = 1.5 * 1024 * 1024;
+
+        if (arquivo.size > tamanhoMaximo) {
+            mostrarMensagem(
+                mensagemItens,
+                "A imagem deve ter no máximo 1,5 MB.",
+                false
+            );
+            return;
+        }
+
+        try {
+            const foto = await lerFoto(arquivo);
+
+            const novoItem = {
+                id: Date.now() + Math.random(),
+                nomeDoador: document.querySelector("#nome-doador").value.trim(),
+                email: document.querySelector("#email-doador").value.trim(),
+                telefone: document.querySelector("#telefone-doador").value.trim(),
+                tipo: document.querySelector("#tipo-item").value,
+                nome: document.querySelector("#nome-item").value.trim(),
+                quantidade: document.querySelector("#quantidade-item").value,
+                estado: document.querySelector("#estado-item").value,
+                descricao: document.querySelector("#descricao-item").value.trim(),
+                foto: foto
+            };
+
+            const itens = lerLocalStorage("itensDOACAO");
+
+            itens.push(novoItem);
+
+            localStorage.setItem(
+                "itensDOACAO",
+                JSON.stringify(itens)
+            );
+
+            mostrarMensagem(
+                mensagemItens,
+                "Item cadastrado com sucesso! 🎁",
+                true
+            );
+
+            formularioItens.reset();
+            limparPreview(previewItem, textoPreviewItem);
+
+        } catch (erro) {
+            mostrarMensagem(
+                mensagemItens,
+                "Não foi possível salvar o item. Verifique o espaço disponível no navegador.",
+                false
+            );
+
+            console.error("Erro ao cadastrar item:", erro);
+        }
+    });
+}
+
+
+// ==========================================
+// 6. CENTRAL DE SUPORTE DOACÃO
+// ==========================================
 
 const formPesquisa = document.querySelector("#search-form");
 const inputPesquisa = document.querySelector("#search-input");
@@ -326,35 +401,20 @@ const cartoesAjuda = document.querySelectorAll(".help-card");
 
 const semResultados = document.querySelector("#no-results");
 
-
-// ==========================================
-// 6. NORMALIZAÇÃO DO TEXTO DA PESQUISA
-// ==========================================
-
 function normalizeText(text) {
-
     return text
         .toLocaleLowerCase("pt-BR")
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "");
 }
 
-
-// ==========================================
-// 7. FILTRO DA CENTRAL DE SUPORTE
-// ==========================================
-
 function filterHelp(term) {
-
     const query = normalizeText(term.trim());
 
     let perguntasVisiveis = 0;
     let cartoesVisiveis = 0;
 
-    // Filtrando perguntas frequentes
-
     perguntas.forEach(function(item) {
-
         const texto = normalizeText(
             item.textContent + " " +
             (item.dataset.keywords || "")
@@ -369,11 +429,7 @@ function filterHelp(term) {
         }
     });
 
-
-    // Filtrando cartões de ajuda
-
     cartoesAjuda.forEach(function(cartao) {
-
         const texto = normalizeText(
             cartao.textContent + " " +
             (cartao.dataset.keywords || "")
@@ -388,27 +444,15 @@ function filterHelp(term) {
         }
     });
 
-
-    // Mensagem quando não existem resultados
-
     if (semResultados) {
-
         semResultados.hidden =
             perguntasVisiveis > 0 || cartoesVisiveis > 0;
     }
 }
 
-
-// ==========================================
-// 8. EVENTOS DA PESQUISA
-// ==========================================
-
 if (formPesquisa && inputPesquisa) {
 
-    // Pesquisa ao enviar o formulário
-
     formPesquisa.addEventListener("submit", function(event) {
-
         event.preventDefault();
 
         filterHelp(inputPesquisa.value);
@@ -422,50 +466,26 @@ if (formPesquisa && inputPesquisa) {
         }
     });
 
-
-    // Pesquisa enquanto o usuário digita
-
     inputPesquisa.addEventListener("input", function() {
-
         filterHelp(inputPesquisa.value);
     });
-
-
-    // Inicialização da pesquisa
 
     filterHelp("");
 }
 
 
 // ==========================================
-// 9. MENSAGEM DE INICIALIZAÇÃO
+// 7. EXIBIR E REMOVER ANIMAIS DA ADOÇÃO
 // ==========================================
-
-console.log("JavaScript do DOACÃO carregado com sucesso!");
-
-
- 
- // ==========================================
- // 10. EXIBIR E REMOVER ANIMAIS DA ADOÇÃO
- // ==========================================
 
 const listaAnimais = document.querySelector("#lista-animais");
 
 if (listaAnimais) {
 
     function carregarAnimais() {
-
         listaAnimais.innerHTML = "";
 
-        let animais = [];
-
-        try {
-            animais = JSON.parse(
-                localStorage.getItem("animaisDOACAO")
-            ) || [];
-        } catch (erro) {
-            console.error("Erro ao recuperar animais:", erro);
-        }
+        const animais = lerLocalStorage("animaisDOACAO");
 
         if (animais.length === 0) {
             listaAnimais.textContent =
@@ -473,85 +493,73 @@ if (listaAnimais) {
             return;
         }
 
-        animais.forEach(function(animal) {
+        animais.forEach(function(animal, indice) {
 
+            // Cartão do animal
             const cartao = document.createElement("article");
             cartao.classList.add("cartao-adocao");
 
-            // Foto
+            // Foto do animal
             const foto = document.createElement("img");
-            foto.src = animal.foto;
-            foto.alt = "Foto de " + animal.nome;
+
+            foto.src = animal.foto || "";
+            foto.alt = "Foto de " + (animal.nome || "animal");
+            foto.classList.add("foto-animal-adocao");
+
+            // Imagem alternativa
+            const fotoIndisponivel = document.createElement("div");
+
+            fotoIndisponivel.classList.add("foto-indisponivel");
+            fotoIndisponivel.textContent = "Foto não disponível";
+            fotoIndisponivel.style.display = "none";
+
+            foto.addEventListener("error", function() {
+                foto.style.display = "none";
+                fotoIndisponivel.style.display = "flex";
+            });
 
             // Nome
             const nome = document.createElement("h3");
-            nome.textContent = animal.nome;
+            nome.textContent = animal.nome || "Animal sem nome";
 
             // Espécie
             const especie = document.createElement("p");
+
             especie.textContent =
-                animal.especie === "cachorro" ? "Cachorro" : "Gato";
+                animal.especie === "cachorro" ? "Cachorro" :
+                animal.especie === "gato" ? "Gato" :
+                animal.especie || "Não informado";
 
             // Idade
             const idade = document.createElement("p");
-            idade.textContent = "Idade: " + animal.idade;
+            idade.textContent = "Idade: " + (animal.idade || "Não informada");
 
             // Sexo
             const sexo = document.createElement("p");
-            sexo.textContent = "Sexo: " + animal.sexo;
+            sexo.textContent = "Sexo: " + (animal.sexo || "Não informado");
 
             // Porte
             const porte = document.createElement("p");
-            porte.textContent = "Porte: " + animal.porte;
+            porte.textContent = "Porte: " + (animal.porte || "Não informado");
 
             // Cidade
             const cidade = document.createElement("p");
-            cidade.textContent = animal.cidade;
+            cidade.textContent = animal.cidade || "Cidade não informada";
 
             // Botão conhecer pet
             const botao = document.createElement("button");
+
             botao.type = "button";
             botao.textContent = "Conhecer pet";
+            botao.classList.add("botao-conhecer");
 
-            // ABRIR DETALHES DO ANIMAL
             botao.addEventListener("click", function() {
-
-                document.querySelector("#modal-foto").src = animal.foto;
-                document.querySelector("#modal-foto").alt =
-                    "Foto de " + animal.nome;
-
-                document.querySelector("#modal-nome").textContent =
-                    animal.nome;
-
-                document.querySelector("#modal-especie").textContent =
-                    "Espécie: " + animal.especie;
-
-                document.querySelector("#modal-idade").textContent =
-                    "Idade: " + animal.idade;
-
-                document.querySelector("#modal-sexo").textContent =
-                    "Sexo: " + animal.sexo;
-
-                document.querySelector("#modal-porte").textContent =
-                    "Porte: " + animal.porte;
-
-                document.querySelector("#modal-cidade").textContent =
-                    "Cidade: " + animal.cidade;
-
-                document.querySelector("#modal-saude").textContent =
-                    "Saúde: " + animal.saude;
-
-                document.querySelector("#modal-descricao").textContent =
-                    "Descrição: " + animal.descricao;
-
-                document.querySelector("#modal-contato").textContent =
-                    "Contato: " + animal.contato;
-
-                document.querySelector("#modal-animal").style.display = "flex";
+                abrirDetalhesAnimal(animal);
             });
 
             // Botão remover cadastro
             const botaoRemover = document.createElement("button");
+
             botaoRemover.type = "button";
             botaoRemover.textContent = "Remover cadastro";
             botaoRemover.classList.add("botao-remover");
@@ -560,34 +568,34 @@ if (listaAnimais) {
 
                 const confirmar = confirm(
                     "Tem certeza que deseja remover " +
-                    animal.nome + " do cadastro?"
+                    (animal.nome || "este animal") +
+                    " do cadastro?"
                 );
 
-                if (confirmar) {
+                if (!confirmar) return;
 
-                    const animaisAtualizados = animais.filter(
-                        function(item) {
-                            return item.id !== animal.id;
-                        }
+                // Remove somente o cartão selecionado
+                const animaisAtualizados = lerLocalStorage("animaisDOACAO");
+
+                animaisAtualizados.splice(indice, 1);
+
+                try {
+                    localStorage.setItem(
+                        "animaisDOACAO",
+                        JSON.stringify(animaisAtualizados)
                     );
 
-                    try {
-                        localStorage.setItem(
-                            "animaisDOACAO",
-                            JSON.stringify(animaisAtualizados)
-                        );
+                    carregarAnimais();
 
-                        carregarAnimais();
-
-                    } catch (erro) {
-                        alert("Não foi possível remover o cadastro.");
-                        console.error(erro);
-                    }
+                } catch (erro) {
+                    alert("Não foi possível remover o cadastro.");
+                    console.error("Erro ao remover animal:", erro);
                 }
             });
 
             // Adiciona os elementos ao cartão
             cartao.appendChild(foto);
+            cartao.appendChild(fotoIndisponivel);
             cartao.appendChild(nome);
             cartao.appendChild(especie);
             cartao.appendChild(idade);
@@ -598,25 +606,87 @@ if (listaAnimais) {
             cartao.appendChild(botaoRemover);
 
             listaAnimais.appendChild(cartao);
-
         });
     }
 
-    // Carrega os animais ao abrir a página
     carregarAnimais();
 }
 
 
 // ==========================================
-// 11. ABRIR E FECHAR JANELA DO ANIMAL
+// 8. ABRIR DETALHES DO ANIMAL
 // ==========================================
 
 const modalAnimal = document.querySelector("#modal-animal");
 const fecharModal = document.querySelector("#fechar-modal");
 
+function abrirDetalhesAnimal(animal) {
+
+    if (!modalAnimal) return;
+
+    const modalFoto = document.querySelector("#modal-foto");
+    const modalNome = document.querySelector("#modal-nome");
+    const modalEspecie = document.querySelector("#modal-especie");
+    const modalIdade = document.querySelector("#modal-idade");
+    const modalSexo = document.querySelector("#modal-sexo");
+    const modalPorte = document.querySelector("#modal-porte");
+    const modalCidade = document.querySelector("#modal-cidade");
+    const modalSaude = document.querySelector("#modal-saude");
+    const modalDescricao = document.querySelector("#modal-descricao");
+    const modalContato = document.querySelector("#modal-contato");
+
+    if (modalFoto) {
+        modalFoto.src = animal.foto || "";
+        modalFoto.alt = "Foto de " + (animal.nome || "animal");
+    }
+
+    if (modalNome) {
+        modalNome.textContent = animal.nome || "Animal sem nome";
+    }
+
+    if (modalEspecie) {
+        modalEspecie.textContent = "Espécie: " + (animal.especie || "Não informada");
+    }
+
+    if (modalIdade) {
+        modalIdade.textContent = "Idade: " + (animal.idade || "Não informada");
+    }
+
+    if (modalSexo) {
+        modalSexo.textContent = "Sexo: " + (animal.sexo || "Não informado");
+    }
+
+    if (modalPorte) {
+        modalPorte.textContent = "Porte: " + (animal.porte || "Não informado");
+    }
+
+    if (modalCidade) {
+        modalCidade.textContent = "Cidade: " + (animal.cidade || "Não informada");
+    }
+
+    if (modalSaude) {
+        modalSaude.textContent = "Saúde: " + (animal.saude || "Não informada");
+    }
+
+    if (modalDescricao) {
+        modalDescricao.textContent = "Descrição: " + (animal.descricao || "Sem descrição.");
+    }
+
+    if (modalContato) {
+        modalContato.textContent = "Contato: " + (animal.contato || "Não informado");
+    }
+
+    modalAnimal.style.display = "flex";
+}
+
+
+// ==========================================
+// 9. FECHAR JANELA DO ANIMAL
+// ==========================================
+
 if (modalAnimal && fecharModal) {
 
-    // Fechar pelo botão X
+    // Fechar pelo botão de fechar
     fecharModal.addEventListener("click", function() {
         modalAnimal.style.display = "none";
     });
@@ -628,10 +698,17 @@ if (modalAnimal && fecharModal) {
         }
     });
 
-    // Fechar apertando a tecla ESC
+    // Fechar usando a tecla ESC
     document.addEventListener("keydown", function(event) {
         if (event.key === "Escape") {
             modalAnimal.style.display = "none";
         }
     });
 }
+
+
+// ==========================================
+// 10. MENSAGEM DE INICIALIZAÇÃO
+// ==========================================
+
+console.log("JavaScript do DOACÃO carregado com sucesso! 🐾");

@@ -2,7 +2,7 @@
 <html>
     <head>
     <link rel="stylesheet" href="css/style.css">
-    <script src="script.js" defer></script>
+   <script src="js/script.js" defer></script>
 </head>
 
  <body>
@@ -34,7 +34,7 @@
         
     
     </header>  
-    <main>
+    <main class="pagina-doacao">
    <section class="diretrizes" id="diretrizes">
     <h2>Antes de doar, confira!</h2>
     
@@ -153,8 +153,96 @@
 
 </section>
 
+<!-- APRESENTAÇÃO DA DOAÇÃO DE ITENS -->
+<section class="apresentacao-itens">
+
+    <h2>Doe itens e transforme vidas!</h2>
+
+    <p>
+        Seu antigo brinquedo pode ser a diversão de um novo
+        companheiro. Aquela caminha ou roupinha que não é
+        mais utilizada pode fazer a diferença na vida de
+        um animal que precisa.
+    </p>
+
+    <p>
+        No DOACÃO, você pode contribuir doando objetos
+        que ajudam a proporcionar conforto, diversão
+        e bem-estar aos nossos amigos de quatro patas.
+    </p>
+
+</section>
+
+<!-- ITENS QUE PODEM SER DOADOS -->
+<section class="itens-aceitos">
+
+    <h2>O que você pode doar?</h2>
+
+    <p>
+        Existem diversas maneiras de ajudar! Confira alguns itens
+        que podem trazer mais conforto e alegria aos animais.
+    </p>
+
+    <div class="lista-itens">
+
+        <article class="card-item">
+            <img src="img/Auberto-Brinquedos.png"
+                 alt="Auberto com brinquedos">
+
+            <h3>Brinquedos</h3>
+
+            <p>
+                Bolinhas, mordedores, cordas e outros brinquedos
+                que proporcionem diversão e estímulo aos animais.
+            </p>
+        </article>
+
+        <article class="card-item">
+            <img src="img/Auberto-Roupas.png"
+                 alt="Auberto com roupinhas">
+
+            <h3>Roupinhas</h3>
+
+            <p>
+                Roupas para cães e gatos, desde que estejam limpas,
+                conservadas e sejam adequadas ao tamanho do animal.
+            </p>
+        </article>
+
+        <article class="card-item">
+            <img src="img/Auberto-Cama.png"
+                 alt="Auberto em uma caminha">
+
+            <h3>Caminhas e cobertores</h3>
+
+            <p>
+                Caminhas, mantas, cobertores e almofadas
+                que ajudem os animais a descansar com conforto.
+            </p>
+        </article>
+
+        <article class="card-item">
+            <img src="img/Auberto-Acessorio.png"
+                 alt="Auberto com acessórios">
+
+            <h3>Acessórios</h3>
+
+            <p>
+                Coleiras, guias, peitorais, potes de água,
+                comedouros e outros acessórios.
+            </p>
+        </article>
+
+    </div>
+
+</section>
+
     
-<section class="cadastro-animal" id="cadastro">
+<div class="cadastros-doacao">
+
+    <!-- FORMULÁRIO DE DOAÇÃO DE ANIMAIS -->
+    <section class="cadastro-animal" id="cadastro">
+
     <h2>Quero doar um animal</h2>
 
     <p>
@@ -208,7 +296,7 @@
         <div class="campo-formulario">
             <label for="cidade">Cidade e estado</label>
             <input type="text" id="cidade" name="cidade"
-                   placeholder="Ex: São PAulo - SP" required>
+                   placeholder="Ex: São Paulo - SP" required>
         </div>
 
         <div class="campo-formulario campo-completo">
@@ -255,6 +343,101 @@
 
     </form>
 </section>
+
+ <section class="cadastro-itens" id="cadastro-itens">
+
+    
+    <h2>Cadastre sua doação!</h2>
+
+    <p>
+        Preencha as informações abaixo para registrar os itens
+        que você deseja doar e ajudar nossos amigos de quatro patas.
+    </p>
+
+    <form id="formulario-itens" class="formulario-cadastro">
+
+        <div class="campo-formulario">
+            <label for="nome-doador">Nome completo:</label>
+            <input type="text" id="nome-doador" required>
+        </div>
+
+        <div class="campo-formulario">
+            <label for="email-doador">E-mail:</label>
+            <input type="email" id="email-doador" required>
+        </div>
+
+        <div class="campo-formulario">
+            <label for="telefone-doador">Telefone:</label>
+            <input type="tel" id="telefone-doador" required>
+        </div>
+
+        <div class="campo-formulario">
+            <label for="tipo-item">Tipo de item:</label>
+            <select id="tipo-item" required>
+                <option value="">Selecione uma opção</option>
+                <option value="Brinquedos">Brinquedos</option>
+                <option value="Roupinhas">Roupinhas</option>
+                <option value="Caminhas e cobertores">Caminhas e cobertores</option>
+                <option value="Acessórios">Acessórios</option>
+                <option value="Outros">Outros</option>
+            </select>
+        </div>
+
+        <div class="campo-formulario">
+            <label for="nome-item">Nome do item:</label>
+            <input type="text" id="nome-item" required>
+        </div>
+
+        <div class="campo-formulario">
+            <label for="quantidade-item">Quantidade:</label>
+            <input type="number" id="quantidade-item" min="1" required>
+        </div>
+
+        <div class="campo-formulario campo-completo">
+            <label for="estado-item">Estado de conservação:</label>
+            <select id="estado-item" required>
+                <option value="">Selecione uma opção</option>
+                <option value="Novo">Novo</option>
+                <option value="Seminovo">Seminovo</option>
+                <option value="Usado em bom estado">Usado em bom estado</option>
+            </select>
+        </div>
+
+        <div class="campo-formulario campo-completo">
+            <label for="descricao-item">Descrição do item:</label>
+            <textarea id="descricao-item"
+                placeholder="Conte um pouco sobre o item..."
+                required></textarea>
+        </div>
+
+        <div class="campo-formulario campo-completo">
+            <label for="foto-item">Foto do item</label>
+
+               <input
+                      type="file"
+                       id="foto-item"
+                       name="foto"
+                      accept="image/*"
+                      required
+                >
+
+        <div class="visualizacao-foto">
+             <img id="preview-item" alt="Foto selecionada do item">
+
+                  <p id="texto-preview-item">
+                         A foto do item selecionado aparecerá aqui.
+                   </p>
+        </div>
+    </div>
+
+        <div class="campo-formulario campo-completo">
+            <button type="submit">Enviar doação</button>
+                  <p id="mensagem-itens" role="status"></p>
+         </div>
+
+    </form>
+
+ </section>
 
 </main>
 
