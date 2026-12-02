@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Itens disponíveis | DOACÃO</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="cabecalho">
+
+        <a href="index.html" class="logo-link">
+            <img src="img/logo.png" alt="Logo DOACão">
+        </a>
+
+        <div class="identidade">
+            <h1>DOACÃO</h1>
+            <p>Cãonectando sonhos, presenteando famílias...</p>
+        </div>
+
+       
+        <nav class="menu-principal">
+
+            <a href="index.html">Início</a>
+            <a href="#como-ajudar">Como ajudar</a>
+            <a href="adoção.html">Adoção</a>
+            <a href="doação.html">Doações</a>
+            <a href="#contato">Contato</a>
+            <a href="suporte.html">Suporte</a>
+            <a href="calendario.html">Calendário</a>
+            <a href="itens.html">Itens disponíveis</a>
+
+        </nav>
+
+    </header>
+
+    <main class="pagina-itens">
+
+        <section class="apresentacao-itens-pagina">
+
+            <h2>Itens que transformam vidas!</h2>
+
+            <p>
+                Confira os itens cadastrados pela comunidade
+                DOACÃO e encontre aquilo que pode ajudar
+                nossos amigos de quatro patas.
+            </p>
+
+        </section>
+
+        <section class="catalogo-itens">
+
+            <h2>Catálogo de doações</h2>
+
+            <div class="pesquisa-itens">
+
+                <input
+                    type="search"
+                    id="pesquisa-item"
+                    placeholder="Pesquisar item pelo nome..."
+                >
+
+                <select id="filtro-categoria">
+                    <option value="">Todas as categorias</option>
+                    <option value="Brinquedos">Brinquedos</option>
+                    <option value="Roupinhas">Roupinhas</option>
+                    <option value="Caminhas e cobertores">Caminhas e cobertores</option>
+                    <option value="Acessórios">Acessórios</option>
+                    <option value="Outros">Outros</option>
+                </select>
+
+            </div>
+
+            <div class="lista-catalogo-itens" id="lista-catalogo-itens">
+
+                <!-- Os itens serão carregados pelo JavaScript -->
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- MODAL DE DETALHES DO ITEM -->
+<div id="modal-item" class="modal-item">
+
+    <div class="conteudo-modal-item">
+
+        <button type="button" id="fechar-modal-item" class="fechar-modal-item">
+            &times;
+        </button>
+
+        <img id="modal-item-foto" src="" alt="Foto do item">
+
+        <h2 id="modal-item-nome"></h2>
+
+        <div class="informacoes-item">
+            <p id="modal-item-categoria"></p>
+            <p id="modal-item-quantidade"></p>
+            <p id="modal-item-estado"></p>
+            <p id="modal-item-descricao"></p>
+            <p id="modal-item-doador"></p>
+            <p id="modal-item-telefone"></p>
+            <p id="modal-item-email"></p>
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- Botão Flutuante e Janela do Chat -->
+  <button id="btn-auberto" title="Falar com o Auberto">
+    <img src="img/Auberto.png" alt="Auberto Mascote" onerror="this.outerHTML='🐕'">
+  </button>
+
+  <div id="janela-auberto">
+    <div id="cabecalho-auberto">
+      <span>🐾 Auberto • Guia Pet</span>
+      <button id="fechar-auberto">✖</button>
+    </div>
+    
+    <div id="mensagens-auberto">
+      <div class="msg-bot">
+        <strong>Auberto:</strong> Au-au! 🐾 Que alegria te ver por aqui! Quer adotar um aumigo, fazer uma doação ou conferir as datas de vacinação gratuita?
+      </div>
+    </div>
+
+    <div id="sugestoes-auberto">
+      <button class="chip-auberto" data-pergunta="Quero adotar um pet!">🐶 Quero adotar</button>
+      <button class="chip-auberto" data-pergunta="Como faço uma doação?">🎁 Fazer doação</button>
+      <button class="chip-auberto" data-pergunta="Quando tem vacina gratuita?">💉 Vacinas</button>
+    </div>
+
+    <div id="area-digitacao">
+      <input type="text" id="input-auberto" placeholder="Digite sua dúvida...">
+      <button id="btn-enviar-auberto">Enviar</button>
+    </div>
+  </div>
+
+  <!-- Scripts (primeiro a chave secreta, depois a lógica do chat) -->
+  <script src="js/config.js"></script>
+  <script src="js/chat.js"></script>
+
+</body>
+
+</html>

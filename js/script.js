@@ -9,6 +9,77 @@ if (janelaCarrossel) {
     const trilho = janelaCarrossel.querySelector(".trilho-carrossel");
 
     if (trilho) {
+
+        // Busca os animais cadastrados
+        const animaisCadastrados = lerLocalStorage("animaisDOACAO");
+
+        // Se houver animais cadastrados, substitui os demonstrativos
+        // Mantém os cartões demonstrativos e substitui
+// somente a quantidade correspondente aos cadastros.
+
+if (animaisCadastrados.length > 0) {
+
+    const cartoesDemonstrativos = Array.from(trilho.children);
+
+    // Remove os demonstrativos do final, um por cadastro
+    const quantidadeRemover = Math.min(
+        animaisCadastrados.length,
+        cartoesDemonstrativos.length
+    );
+
+    for (let i = 0; i < quantidadeRemover; i++) {
+        trilho.removeChild(trilho.lastElementChild);
+    }
+
+    // Adiciona os animais cadastrados
+    animaisCadastrados.forEach(function(animal) {
+
+        const cartao = document.createElement("article");
+        cartao.classList.add("cartao-animal");
+
+        const foto = document.createElement("img");
+        foto.src = animal.foto || "";
+        foto.alt = "Foto de " + (animal.nome || "animal");
+
+        const informacoes = document.createElement("div");
+        informacoes.classList.add("informacoes-animal");
+
+        const nome = document.createElement("h3");
+        nome.textContent = animal.nome || "Animal sem nome";
+
+        const especie = document.createElement("p");
+        especie.textContent =
+            (animal.especie === "cachorro" ? "Cachorro" :
+            animal.especie === "gato" ? "Gato" :
+            animal.especie || "Não informado") +
+            " • Idade: " + (animal.idade || "Não informada");
+
+        const cidade = document.createElement("p");
+        cidade.classList.add("cidade-animal");
+        cidade.textContent = animal.cidade || "Cidade não informada";
+
+        const botao = document.createElement("button");
+        botao.type = "button";
+        botao.textContent = "Conheça o Pet";
+
+        botao.addEventListener("click", function() {
+            window.location.href =
+                "adoção.html?animal=" + encodeURIComponent(animal.id);
+        });
+
+        informacoes.appendChild(nome);
+        informacoes.appendChild(especie);
+        informacoes.appendChild(cidade);
+        informacoes.appendChild(botao);
+
+        cartao.appendChild(foto);
+        cartao.appendChild(informacoes);
+
+        trilho.appendChild(cartao);
+    });
+}
+
+        // Configuração do carrossel
         const cartoes = Array.from(trilho.children);
         const botaoAnterior = document.querySelector(".seta-carrossel.anterior");
         const botaoProximo = document.querySelector(".seta-carrossel.proximo");
@@ -495,28 +566,16 @@ if (listaAnimais) {
 
         animais.forEach(function(animal, indice) {
 
+            
             // Cartão do animal
             const cartao = document.createElement("article");
             cartao.classList.add("cartao-adocao");
 
-            // Foto do animal
+            // Foto
             const foto = document.createElement("img");
-
             foto.src = animal.foto || "";
             foto.alt = "Foto de " + (animal.nome || "animal");
             foto.classList.add("foto-animal-adocao");
-
-            // Imagem alternativa
-            const fotoIndisponivel = document.createElement("div");
-
-            fotoIndisponivel.classList.add("foto-indisponivel");
-            fotoIndisponivel.textContent = "Foto não disponível";
-            fotoIndisponivel.style.display = "none";
-
-            foto.addEventListener("error", function() {
-                foto.style.display = "none";
-                fotoIndisponivel.style.display = "flex";
-            });
 
             // Nome
             const nome = document.createElement("h3");
@@ -524,23 +583,10 @@ if (listaAnimais) {
 
             // Espécie
             const especie = document.createElement("p");
-
             especie.textContent =
                 animal.especie === "cachorro" ? "Cachorro" :
                 animal.especie === "gato" ? "Gato" :
                 animal.especie || "Não informado";
-
-            // Idade
-            const idade = document.createElement("p");
-            idade.textContent = "Idade: " + (animal.idade || "Não informada");
-
-            // Sexo
-            const sexo = document.createElement("p");
-            sexo.textContent = "Sexo: " + (animal.sexo || "Não informado");
-
-            // Porte
-            const porte = document.createElement("p");
-            porte.textContent = "Porte: " + (animal.porte || "Não informado");
 
             // Cidade
             const cidade = document.createElement("p");
@@ -548,9 +594,8 @@ if (listaAnimais) {
 
             // Botão conhecer pet
             const botao = document.createElement("button");
-
             botao.type = "button";
-            botao.textContent = "Conhecer pet";
+            botao.textContent = "Conheça o Pet";
             botao.classList.add("botao-conhecer");
 
             botao.addEventListener("click", function() {
@@ -559,7 +604,6 @@ if (listaAnimais) {
 
             // Botão remover cadastro
             const botaoRemover = document.createElement("button");
-
             botaoRemover.type = "button";
             botaoRemover.textContent = "Remover cadastro";
             botaoRemover.classList.add("botao-remover");
@@ -574,7 +618,6 @@ if (listaAnimais) {
 
                 if (!confirmar) return;
 
-                // Remove somente o cartão selecionado
                 const animaisAtualizados = lerLocalStorage("animaisDOACAO");
 
                 animaisAtualizados.splice(indice, 1);
@@ -595,17 +638,12 @@ if (listaAnimais) {
 
             // Adiciona os elementos ao cartão
             cartao.appendChild(foto);
-            cartao.appendChild(fotoIndisponivel);
             cartao.appendChild(nome);
             cartao.appendChild(especie);
-            cartao.appendChild(idade);
-            cartao.appendChild(sexo);
-            cartao.appendChild(porte);
             cartao.appendChild(cidade);
             cartao.appendChild(botao);
             cartao.appendChild(botaoRemover);
 
-            listaAnimais.appendChild(cartao);
         });
     }
 
@@ -614,7 +652,122 @@ if (listaAnimais) {
 
 
 // ==========================================
-// 8. ABRIR DETALHES DO ANIMAL
+// 8. CATÁLOGO DE ITENS
+// ==========================================
+
+const listaCatalogoItens = document.querySelector(
+    "#lista-catalogo-itens"
+);
+
+if (listaCatalogoItens) {
+
+    const pesquisaItem = document.querySelector("#pesquisa-item");
+    const filtroCategoria = document.querySelector("#filtro-categoria");
+
+    function carregarCatalogoItens() {
+
+        listaCatalogoItens.innerHTML = "";
+
+        const itens = lerLocalStorage("itensDOACAO");
+
+        const pesquisa = pesquisaItem.value.trim().toLowerCase();
+        const categoria = filtroCategoria.value;
+
+        const itensFiltrados = itens.filter(function(item) {
+
+            const nomeCorresponde =
+                item.nome.toLowerCase().includes(pesquisa);
+
+            const categoriaCorresponde =
+                categoria === "" || item.tipo === categoria;
+
+            return nomeCorresponde && categoriaCorresponde;
+        });
+
+        if (itensFiltrados.length === 0) {
+            listaCatalogoItens.textContent =
+                "Nenhum item encontrado.";
+            return;
+        }
+
+        itensFiltrados.forEach(function(item) {
+
+            const cartao = document.createElement("article");
+            cartao.classList.add("card-item-disponivel");
+
+            const foto = document.createElement("img");
+            foto.src = item.foto || "";
+            foto.alt = "Foto de " + item.nome;
+
+            const nome = document.createElement("h3");
+            nome.textContent = item.nome;
+
+            const tipo = document.createElement("p");
+            tipo.textContent = item.tipo;
+
+            const quantidade = document.createElement("p");
+            quantidade.textContent =
+                "Quantidade: " + item.quantidade;
+
+            const estado = document.createElement("p");
+            estado.textContent =
+                "Conservação: " + item.estado;
+
+          const botao = document.createElement("button");
+botao.type = "button";
+botao.textContent = "Ver detalhes";
+
+botao.addEventListener("click", function() {
+
+    document.querySelector("#modal-item-foto").src = item.foto || "";
+    document.querySelector("#modal-item-nome").textContent = item.nome;
+
+    document.querySelector("#modal-item-categoria").textContent =
+        "Categoria: " + item.tipo;
+
+    document.querySelector("#modal-item-quantidade").textContent =
+        "Quantidade: " + item.quantidade;
+
+    document.querySelector("#modal-item-estado").textContent =
+        "Conservação: " + item.estado;
+
+    document.querySelector("#modal-item-descricao").textContent =
+        "Descrição: " + item.descricao;
+
+    document.querySelector("#modal-item-doador").textContent =
+        "Doador: " + item.nomeDoador;
+
+    document.querySelector("#modal-item-telefone").textContent =
+        "Telefone: " + item.telefone;
+
+    document.querySelector("#modal-item-email").textContent =
+        "E-mail: " + item.email;
+
+    document.querySelector("#modal-item").style.display = "flex";
+
+});
+
+            cartao.appendChild(foto);
+            cartao.appendChild(nome);
+            cartao.appendChild(tipo);
+            cartao.appendChild(quantidade);
+            cartao.appendChild(estado);
+            cartao.appendChild(botao);
+
+            listaCatalogoItens.appendChild(cartao);
+
+        });
+    }
+
+    pesquisaItem.addEventListener("input", carregarCatalogoItens);
+    filtroCategoria.addEventListener("change", carregarCatalogoItens);
+
+    carregarCatalogoItens();
+}
+
+
+// ==========================================
+// 9. ABRIR DETALHES DO ANIMAL
 // ==========================================
 
 const modalAnimal = document.querySelector("#modal-animal");
@@ -677,11 +830,30 @@ function abrirDetalhesAnimal(animal) {
     }
 
     modalAnimal.style.display = "flex";
+
+    // Botão de interesse em adotar
+    const botaoInteresse = document.querySelector("#botao-interesse");
+
+    if (botaoInteresse) {
+        botaoInteresse.onclick = function() {
+
+            const nomeAnimal = animal.nome || "este animal";
+            const contato = animal.contato || "Contato não informado";
+
+            alert(
+                "Que legal! Você tem interesse em adotar " +
+                nomeAnimal + "!\n\n" +
+                "Entre em contato com o responsável pela doação:\n" +
+                contato
+            );
+        };
+    }
+
 }
 
 
 // ==========================================
-// 9. FECHAR JANELA DO ANIMAL
+// 10. FECHAR JANELA DO ANIMAL
 // ==========================================
 
 if (modalAnimal && fecharModal) {
@@ -706,9 +878,52 @@ if (modalAnimal && fecharModal) {
     });
 }
 
-
 // ==========================================
-// 10. MENSAGEM DE INICIALIZAÇÃO
+// 11. FECHAR MODAL DE DETALHES DOS ITENS
 // ==========================================
 
-console.log("JavaScript do DOACÃO carregado com sucesso! 🐾");
+const modalItem = document.querySelector("#modal-item");
+const fecharModalItem = document.querySelector("#fechar-modal-item");
+
+if (modalItem && fecharModalItem) {
+
+    // Fechar pelo botão X
+    fecharModalItem.addEventListener("click", function() {
+        modalItem.style.display = "none";
+    });
+
+    // Fechar clicando fora da janela
+    modalItem.addEventListener("click", function(event) {
+        if (event.target === modalItem) {
+            modalItem.style.display = "none";
+        }
+    });
+
+    // Fechar pressionando ESC
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+            modalItem.style.display = "none";
+        }
+    });
+
+}
+
+ // ==========================================
+ // 12. ABRIR ANIMAL SELECIONADO PELO CARROSSEL
+ // ==========================================
+
+const parametrosURL = new URLSearchParams(window.location.search);
+const idAnimalSelecionado = parametrosURL.get("animal");
+
+if (idAnimalSelecionado) {
+
+    const animaisSalvos = lerLocalStorage("animaisDOACAO");
+
+    const animalSelecionado = animaisSalvos.find(function(animal) {
+        return String(animal.id) === idAnimalSelecionado;
+    });
+
+    if (animalSelecionado) {
+        abrirDetalhesAnimal(animalSelecionado);
+    }
+}

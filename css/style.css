@@ -1013,9 +1013,13 @@ footer {
    17. JANELA DE DETALHES DO ANIMAL
 ========================================= */
 
+
+/* =========================================
+   MODAL - DETALHES DO ANIMAL
+========================================= */
+
 #modal-animal {
     display: none;
-
     position: fixed;
     inset: 0;
     z-index: 2000;
@@ -1024,70 +1028,111 @@ footer {
     align-items: center;
 
     padding: 20px;
-
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: rgba(30, 45, 32, 0.70);
 }
 
 /* Conteúdo da janela */
 
 #modal-animal > div {
+    position: relative;
+
     width: 100%;
-    max-width: 550px;
+    max-width: 600px;
     max-height: 90vh;
 
     overflow-y: auto;
-
-    padding: 30px;
+    padding: 25px;
 
     background-color: var(--branco);
-    border-radius: var(--raio);
+    border: 1px solid var(--borda);
+    border-radius: 20px;
 
-    box-shadow: var(--sombra);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.20);
 }
 
-/* Foto dentro da janela */
+/* Foto do animal */
 
 #modal-foto {
     display: block;
 
     width: 100%;
-    max-width: 320px;
-    height: 230px;
+    max-width: 380px;
+    height: 250px;
 
-    margin: 0 auto 20px;
+    margin: 10px auto 20px;
 
     object-fit: contain;
     object-position: center;
 
     background-color: var(--creme);
-    border-radius: 12px;
+    border-radius: 16px;
 }
 
-/* Nome do animal */
+/* Nome */
 
 #modal-nome {
+    margin: 10px 0 22px;
+
     color: var(--verde-titulo);
     text-align: center;
-    font-size: 26px;
+    font-size: 28px;
 }
 
-/* Informações do animal */
+/* Informações */
+
+#modal-animal .informacoes-animal {
+    padding: 18px;
+
+    background-color: var(--verde-claro);
+    border-radius: 14px;
+}
 
 #modal-animal p {
+    margin: 10px 0;
+
     color: var(--texto);
-    line-height: 1.6;
+    font-size: 15px;
+    line-height: 1.7;
 }
 
-/* Botão de fechar */
+/* Botão fechar */
 
 #fechar-modal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    margin: 0 0 0 auto;
+    padding: 0;
+
+    background-color: var(--verde-medio);
+    color: var(--branco);
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 25px;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+#fechar-modal:hover {
+    background-color: var(--verde-titulo);
+    transform: scale(1.05);
+}
+
+/* Botão de interesse */
+
+#botao-interesse {
     display: block;
 
-    width: 42px;
-    height: 42px;
-
-    margin: 0 0 15px auto;
-    padding: 0;
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
 
     background-color: var(--verde-medio);
     color: var(--branco);
@@ -1095,16 +1140,14 @@ footer {
     border: none;
     border-radius: 10px;
 
-    font-size: 22px;
+    font-size: 16px;
     font-weight: bold;
-
     cursor: pointer;
 }
 
-#fechar-modal:hover {
+#botao-interesse:hover {
     background-color: var(--verde-titulo);
 }
-
 
 /* =========================================
    18. RESPONSIVIDADE - TELAS MÉDIAS
@@ -1374,6 +1417,295 @@ footer {
     }
 }
 
+<<<<<<< HEAD
+=======
+
+/* =========================================
+   23. PÁGINA EXCLUSIVA DE ITENS
+========================================= */
+
+.pagina-itens {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 150px 25px 40px;
+}
+
+/* Apresentação */
+
+.apresentacao-itens-pagina {
+    padding: 40px 30px;
+    text-align: center;
+    background-color: var(--verde-claro);
+}
+
+.apresentacao-itens-pagina h2 {
+    margin-top: 0;
+    color: var(--verde-titulo);
+    font-size: 30px;
+}
+
+.apresentacao-itens-pagina p {
+    max-width: 700px;
+    margin: auto;
+    color: var(--texto-suave);
+    line-height: 1.7;
+}
+
+/* Catálogo */
+
+.catalogo-itens {
+    text-align: center;
+}
+
+.catalogo-itens h2 {
+    margin-bottom: 25px;
+    color: var(--verde-titulo);
+    font-size: 27px;
+}
+
+/* Pesquisa e filtro */
+
+.pesquisa-itens {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.pesquisa-itens input,
+.pesquisa-itens select {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+
+    background-color: var(--creme);
+    color: var(--texto);
+
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+
+    font-size: 15px;
+}
+
+.pesquisa-itens input:focus,
+.pesquisa-itens select:focus {
+    outline: none;
+    border-color: var(--verde-medio);
+    box-shadow: 0 0 0 3px rgba(82, 123, 87, 0.12);
+}
+
+/* Lista de cartões */
+
+.lista-catalogo-itens {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 25px;
+}
+
+/* Cartão individual */
+
+.card-item-disponivel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 0;
+    padding: 20px;
+
+    background-color: var(--creme);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+
+    box-shadow: var(--sombra-leve);
+
+    transition:
+        transform var(--transicao),
+        box-shadow var(--transicao);
+}
+
+.card-item-disponivel:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--sombra);
+}
+
+/* Foto */
+
+.card-item-disponivel img {
+    width: 100%;
+    height: 200px;
+
+    margin-bottom: 15px;
+
+    object-fit: contain;
+    object-position: center;
+
+    background-color: var(--branco);
+    border-radius: 12px;
+}
+
+/* Informações */
+
+.card-item-disponivel h3 {
+    margin: 8px 0;
+    color: var(--verde-titulo);
+    font-size: 21px;
+}
+
+.card-item-disponivel p {
+    margin: 5px 0;
+    color: var(--texto-suave);
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+/* Botão */
+
+.card-item-disponivel button {
+    width: 100%;
+    margin-top: auto;
+    padding: 12px;
+
+    background-color: var(--verde-medio);
+    color: var(--branco);
+
+    border: none;
+    border-radius: 9px;
+
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.card-item-disponivel button:hover {
+    background-color: var(--verde-titulo);
+}
+
+/* Responsividade */
+
+@media (max-width: 900px) {
+
+    .lista-catalogo-itens {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    .pagina-itens {
+        padding: 180px 12px 25px;
+    }
+
+    .lista-catalogo-itens {
+        grid-template-columns: 1fr;
+    }
+
+    .pesquisa-itens {
+        flex-direction: column;
+    }
+
+    .apresentacao-itens-pagina h2 {
+        font-size: 24px;
+    }
+
+    .catalogo-itens h2 {
+        font-size: 23px;
+    }
+}
+
+/* =========================================
+   24. MODAL DE DETALHES DOS ITENS
+========================================= */
+
+.modal-item {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    inset: 0;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.conteudo-modal-item {
+    position: relative;
+    width: 100%;
+    max-width: 550px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    text-align: center;
+    background-color: var(--creme);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+#modal-item-foto {
+    width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+    background-color: var(--branco);
+    border-radius: 12px;
+}
+
+#modal-item-nome {
+    margin: 20px 0;
+    color: var(--verde-titulo);
+    font-size: 26px;
+}
+
+.informacoes-item {
+    text-align: left;
+}
+
+.informacoes-item p {
+    margin: 12px 0;
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+.fechar-modal-item {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+
+    background-color: var(--verde-medio);
+    color: var(--branco);
+
+    font-size: 25px;
+    font-family: Arial, sans-serif;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.fechar-modal-item:hover {
+    background-color: var(--verde-titulo);
+}
+
+@media (max-width: 600px) {
+    .conteudo-modal-item {
+        padding: 20px;
+    }
+
+    #modal-item-nome {
+        font-size: 22px;
+    }
+}
+
+>>>>>>> 44ff363 (Atualiza DOACAO e adiciona catalogo de itens)
 /* =========================================
    ESTILOS DO CHAT FLUTUANTE DO CARAMELO
    ========================================= */

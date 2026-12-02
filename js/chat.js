@@ -40,9 +40,15 @@ document.addEventListener("DOMContentLoaded", () => {
     enviarMensagem(input.value);
   };
 
+<<<<<<< HEAD
   input.onkeydown = (e) => {
   if (e.key === "Enter") enviarMensagem(input.value);
 };
+=======
+  input.onkeypress = (e) => {
+    if (e.key === "Enter") enviarMensagem(input.value);
+  };
+>>>>>>> 44ff363 (Atualiza DOACAO e adiciona catalogo de itens)
 
   document.querySelectorAll(".chip-auberto").forEach((botao) => {
     botao.onclick = () => {

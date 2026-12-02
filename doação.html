@@ -29,6 +29,7 @@
             <a href="#contato">Contato</a>
             <a href="suporte.html">Suporte</a>
             <a href="calendario.html">Calendário</a>
+            <a href="itens.html">Itens disponíveis</a>
 
         </nav>
         
@@ -296,7 +297,7 @@
         <div class="campo-formulario">
             <label for="cidade">Cidade e estado</label>
             <input type="text" id="cidade" name="cidade"
-                   placeholder="Ex: São Paulo - SP" required>
+                   placeholder="Ex: São Pagiulo - SP" required>
         </div>
 
         <div class="campo-formulario campo-completo">
@@ -439,7 +440,38 @@
 
  </section>
 
-</main>
+    <!-- Botão Flutuante e Janela do Chat -->
+  <button id="btn-auberto" title="Falar com o Auberto">
+    <img src="img/Auberto.png" alt="Auberto Mascote" onerror="this.outerHTML='🐕'">
+  </button>
+
+  <div id="janela-auberto">
+    <div id="cabecalho-auberto">
+      <span>🐾 Auberto • Guia Pet</span>
+      <button id="fechar-auberto">✖</button>
+    </div>
+    
+    <div id="mensagens-auberto">
+      <div class="msg-bot">
+        <strong>Auberto:</strong> Au-au! 🐾 Que alegria te ver por aqui! Quer adotar um aumigo, fazer uma doação ou conferir as datas de vacinação gratuita?
+      </div>
+    </div>
+
+    <div id="sugestoes-auberto">
+      <button class="chip-auberto" data-pergunta="Quero adotar um pet!">🐶 Quero adotar</button>
+      <button class="chip-auberto" data-pergunta="Como faço uma doação?">🎁 Fazer doação</button>
+      <button class="chip-auberto" data-pergunta="Quando tem vacina gratuita?">💉 Vacinas</button>
+    </div>
+
+    <div id="area-digitacao">
+      <input type="text" id="input-auberto" placeholder="Digite sua dúvida...">
+      <button id="btn-enviar-auberto">Enviar</button>
+    </div>
+  </div>
+
+  <!-- Scripts (primeiro a chave secreta, depois a lógica do chat) -->
+  <script src="js/config.js"></script>
+  <script src="js/chat.js"></script>
 
     <!-- Botão Flutuante e Janela do Chat -->
   <button id="btn-auberto" title="Falar com o Auberto">
@@ -475,3 +507,5 @@
   <script src="js/chat.js"></script>
   
 </body>
+
+</html>
