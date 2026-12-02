@@ -40,9 +40,9 @@ document.addEventListener("DOMContentLoaded", () => {
     enviarMensagem(input.value);
   };
 
-  input.onkeypress = (e) => {
-    if (e.key === "Enter") enviarMensagem(input.value);
-  };
+  input.onkeydown = (e) => {
+  if (e.key === "Enter") enviarMensagem(input.value);
+};
 
   document.querySelectorAll(".chip-auberto").forEach((botao) => {
     botao.onclick = () => {
@@ -75,11 +75,11 @@ async function enviarMensagem(texto) {
     try {
     // Modelos reais confirmados na tua conta (do mais rápido e leve para o de reserva)
     const modelos = [
-      "gemini-3.8-flash",
-      "gemini-3.5-flash",
       "gemini-2.5-flash-lite",
-      "gemini-flash-lite-latest",
-      "gemma-4-31b-it"
+      "gemma-4-31b-it",
+      "gemini-3.5-flash",
+      "gemini-3.8-flash",
+      "gemini-flash-lite-latest"
     ];
     let resposta = null;
 
