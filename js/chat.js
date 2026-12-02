@@ -72,20 +72,35 @@ async function enviarMensagem(texto) {
   caixaMsgs.innerHTML += `<div id="${idDigitando}" class="msg-bot"><em>Auberto está abanando o rabo e digitando... 🐾</em></div>`;
   caixaMsgs.scrollTop = caixaMsgs.scrollHeight;
 
-  try {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${API_KEY}`;
+    try {
+    // Modelos reais confirmados na tua conta (do mais rápido e leve para o de reserva)
+    const modelos = [
+      "gemini-3.8-flash",
+      "gemini-3.5-flash",
+      "gemini-2.5-flash-lite",
+      "gemini-flash-lite-latest",
+      "gemma-4-31b-it"
+    ];
+    let resposta = null;
 
-    const resposta = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: INSTRUCOES_AUBERTO }] },
-        contents: historicoConversa
-      })
-    });
+    for (const modelo of modelos) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent?key=${API_KEY}`;
 
-    if (!resposta.ok) {
-      throw new Error(`Servidor ocupado (Erro ${resposta.status})`);
+      resposta = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: INSTRUCOES_AUBERTO }] },
+          contents: historicoConversa
+        })
+      });
+
+      // Se respondeu sem erro 503/429, para o ciclo e usa esta resposta
+      if (resposta.ok) break;
+    }
+
+    if (!resposta || !resposta.ok) {
+      throw new Error(`Servidores ocupados (Erro ${resposta?.status})`);
     }
 
     const dados = await resposta.json();
