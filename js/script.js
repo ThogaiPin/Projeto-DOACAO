@@ -636,13 +636,13 @@ if (listaAnimais) {
                 }
             });
 
-            // Adiciona os elementos ao cartão
-            cartao.appendChild(foto);
-            cartao.appendChild(nome);
-            cartao.appendChild(especie);
-            cartao.appendChild(cidade);
-            cartao.appendChild(botao);
-            cartao.appendChild(botaoRemover);
+           // Adiciona somente a foto e os botões
+              cartao.appendChild(foto);
+              cartao.appendChild(botao);
+              cartao.appendChild(botaoRemover);
+
+           // Adiciona o cartão ao mural
+              listaAnimais.appendChild(cartao);
 
         });
     }
