@@ -10,6 +10,7 @@
     
     <link rel="stylesheet" href="css/style.css">
     <script src="js/script.js" defer></script>
+    <script src="js/script_calendario.js" defer></script>
 
 </head>
 
@@ -43,6 +44,34 @@
 
         </nav>
         
+<!-- Widget do Calendário (TEM QUE SER DENTRO DA HEADER) -->
+<div class="widget-calendario" id="widgetCalendario">
+  <!-- Botão com ícone de calendário -->
+  <button class="btn-icone-cal" id="btnToggleCal" aria-label="Abrir calendário de vacinação" aria-expanded="false">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+      <line x1="16" y1="2" x2="16" y2="6"></line>
+      <line x1="8" y1="2" x2="8" y2="6"></line>
+      <line x1="3" y1="10" x2="21" y2="10"></line>
+    </svg>
+    <!-- Bolinha de notificação opcional para chamar atenção -->
+    <span class="badge-notificacao"></span>
+  </button>
+
+  <!-- Pop-up que contém o calendário -->
+  <div class="modal-calendario" id="modalCalendario">
+    <section class="calendario" aria-label="Calendário de vacinação pet">
+      <div class="cabecalho">
+        <button class="nav" id="anterior" aria-label="Mês anterior">←</button>
+        <div class="titulo" id="titulo"></div>
+        <button class="nav" id="proximo" aria-label="Próximo mês">→</button>
+      </div>
+      <div class="grade" id="grade"></div>
+      <div class="legenda" id="legenda"></div>
+    </section>
+  </div>
+</div>
+
     </header>
 
     <main>
@@ -314,15 +343,10 @@
         <p>&copy; 2026 DOACÃO. Todos os direitos reservados.</p>
 
     </footer>
-<<<<<<< HEAD
-
-    <!-- Botão Flutuante e Janela do Chat -->
-=======
     
      <!-- Botão Flutuante e Janela do Chat -->
->>>>>>> 44ff363 (Atualiza DOACAO e adiciona catalogo de itens)
   <button id="btn-auberto" title="Falar com o Auberto">
-    <img src="img/Auberto.png" alt="Auberto Mascote" onerror="this.outerHTML='🐕'">
+    <img src="img/Auberto-rosto.jpeg" alt="Auberto Mascote" onerror="this.outerHTML='🐕'">
   </button>
 
   <div id="janela-auberto">
@@ -348,6 +372,9 @@
       <button id="btn-enviar-auberto">Enviar</button>
     </div>
   </div>
+
+  <!-- O pop-up de detalhes do dia continua fora, no final do body -->
+    <div class="popup" id="popup" role="tooltip"></div>
 
   <!-- Scripts (primeiro a chave secreta, depois a lógica do chat) -->
   <script src="js/config.js"></script>

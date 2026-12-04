@@ -1706,7 +1706,7 @@ HEAD
 }
 
 /* =========================================
-   ESTILOS DO CHAT FLUTUANTE DO CARAMELO
+   ESTILOS DO CHAT FLUTUANTE DO AUBERTO
    ========================================= */
 #btn-auberto {
   position: fixed;
@@ -1865,4 +1865,329 @@ HEAD
 
 #btn-enviar-auberto:hover {
   background-color: #b45309;
+}
+
+/* =========================================
+   WIDGET FLUTUANTE DO CALENDÁRIO PET
+========================================= */
+
+:root {
+    --cor-vacina: var(--verde-medio);     /* #527B57 */
+    --cor-castracao: #d97706;             /* Mesmo âmbar/laranja do botão Auberto */
+    --cor-evento: var(--verde-escuro);    /* #3F6047 */
+}
+
+/* Contêiner posicionado no canto superior direito, logo abaixo do cabeçalho */
+.widget-calendario {
+    position: fixed;
+    top: 132px; /* 120px do header.cabecalho + 12px de respiro */
+    right: 22px;
+    z-index: 950; /* Abaixo do header (1000) e dos modais (2000) */
+    font-family: inherit;
+    color: var(--texto);
+}
+
+.widget-calendario *,
+.popup * {
+    box-sizing: border-box;
+}
+
+/* Botão circular com o ícone */
+button.btn-icone-cal {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    background-color: var(--verde-medio);
+    color: var(--branco);
+    border: 2px solid var(--branco);
+    box-shadow: var(--sombra);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform var(--transicao), background-color var(--transicao);
+}
+
+button.btn-icone-cal:hover {
+    background-color: var(--verde-titulo);
+    transform: scale(1.06);
+}
+
+/* Bolinha de notificação */
+.badge-notificacao {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    width: 11px;
+    height: 11px;
+    background-color: var(--cor-castracao);
+    border-radius: 50%;
+    border: 2px solid var(--branco);
+}
+
+/* Janela flutuante do calendário */
+.modal-calendario {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 350px;
+    max-width: calc(100vw - 32px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px) scale(0.98);
+    transform-origin: top right;
+    transition: opacity var(--transicao), transform var(--transicao), visibility var(--transicao);
+}
+
+.modal-calendario.aberto {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+/* Sobrescreve regras globais de <section> do style.css */
+.modal-calendario section.calendario {
+    width: 100%;
+    margin: 0;
+    padding: 18px 16px 14px;
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.modal-calendario .cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.modal-calendario .cabecalho .titulo {
+    font-size: 16px;
+    text-transform: lowercase;
+    color: var(--texto);
+}
+
+.modal-calendario .cabecalho .titulo b {
+    color: var(--verde-titulo);
+    font-weight: bold;
+}
+
+/* Botões de seta (< e >) */
+.modal-calendario button.nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--texto-suave);
+    font-size: 16px;
+    cursor: pointer;
+    transition: border-color var(--transicao), color var(--transicao), background-color var(--transicao);
+}
+
+.modal-calendario button.nav:hover {
+    background-color: var(--creme);
+    border-color: var(--borda);
+    color: var(--verde-titulo);
+}
+
+/* Grade de dias */
+.modal-calendario .grade {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    text-align: center;
+}
+
+.modal-calendario .dia-semana {
+    font-size: 12px;
+    font-weight: bold;
+    padding: 6px 0;
+    color: var(--texto-suave);
+}
+
+.modal-calendario .dia,
+.modal-calendario button.dia {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    font-size: 13px;
+    border-radius: 10px;
+    border: 0;
+    background: none;
+    color: var(--texto);
+}
+
+.modal-calendario .dia.vazio {
+    visibility: hidden;
+}
+
+.modal-calendario .dia.hoje {
+    background-color: var(--verde-claro);
+    color: var(--verde-titulo);
+    font-weight: bold;
+    box-shadow: inset 0 0 0 1px var(--verde-medio);
+}
+
+.modal-calendario button.dia.com-evento {
+    cursor: pointer;
+    font-weight: bold;
+    background: color-mix(in srgb, var(--cor) 15%, transparent);
+}
+
+.modal-calendario button.dia.com-evento:hover,
+.modal-calendario button.dia.com-evento:focus-visible,
+.modal-calendario button.dia.ativo {
+    outline: 2px solid var(--cor);
+    outline-offset: -2px;
+}
+
+.modal-calendario .pontos {
+    position: absolute;
+    bottom: 4px;
+    display: flex;
+    gap: 3px;
+}
+
+.modal-calendario .ponto {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+}
+
+/* Legenda inferior */
+.modal-calendario .legenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--borda);
+    font-size: 12px;
+    color: var(--texto-suave);
+}
+
+.modal-calendario .legenda span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.modal-calendario .legenda i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* =========================================
+   POP-UP DE DETALHES DO EVENTO
+========================================= */
+.popup {
+    position: fixed;
+    z-index: 1050; /* Fica acima do cabeçalho e do calendário */
+    width: 300px;
+    max-width: calc(100vw - 24px);
+    background-color: var(--creme);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    padding: 14px 16px;
+    color: var(--texto);
+    font-size: 13.5px;
+    line-height: 1.45;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(4px);
+    transition: opacity var(--transicao), transform var(--transicao), visibility var(--transicao);
+}
+
+.popup.aberto {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.popup .data-pop {
+    font-size: 12px;
+    color: var(--texto-suave);
+    margin-bottom: 8px;
+    text-transform: capitalize;
+}
+
+.popup .item + .item {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--borda);
+}
+
+.popup .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--branco);
+    padding: 3px 9px;
+    border-radius: 20px;
+    margin-bottom: 6px;
+}
+
+.popup h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    color: var(--verde-titulo);
+}
+
+.popup p {
+    margin: 0 0 6px;
+    color: var(--texto-suave);
+}
+
+.popup .linha {
+    margin: 2px 0;
+}
+
+.popup a {
+    color: var(--verde-medio);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.popup a:hover {
+    color: var(--verde-titulo);
+    text-decoration: underline;
+}
+
+/* =========================================
+   AJUSTE RESPONSIVO PARA O CABEÇALHO DO SITE
+========================================= */
+@media (max-width: 900px) {
+    .widget-calendario {
+        top: 152px; /* Acompanha a quebra de linha do menu em tablets */
+    }
+}
+
+@media (max-width: 600px) {
+    .widget-calendario {
+        top: 138px; /* Acompanha a altura do cabeçalho compacto no celular */
+        right: 12px;
+    }
+
+    button.btn-icone-cal {
+        width: 44px;
+        height: 44px;
+    }
 }

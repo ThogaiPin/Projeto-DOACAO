@@ -1,5 +1,5 @@
 /* ============================================================
-   CONFIGS DO CALENDÁRIO
+   CONFIGURAÇÃO — edite aqui para marcar as datas no calendário
    ------------------------------------------------------------
    data:      "AAAA-MM-DD"
    tipo:      "vacina" | "castracao" | "evento"  (ver TIPOS abaixo)
@@ -8,13 +8,13 @@
    horario:   (opcional)
    local:     (opcional) endereço
    link:      (opcional) { texto: "...", url: "https://..." }
-   PS.: Vários eventos no mesmo dia são permitidos.
-   (OBS.: Os dados dos eventos não são datas oficiais!)
+   Vários eventos no mesmo dia são permitidos.
+   ATENÇÃO: os dados abaixo são apenas EXEMPLOS fictícios.
    ============================================================ */
 const TIPOS = {
-  vacina:    { rotulo: "Vacinação gratuita",    cor: "var(--vacina)" },
-  castracao: { rotulo: "Campanha de castração", cor: "var(--castracao)" },
-  evento:    { rotulo: "Evento / projeto",      cor: "var(--evento)" }
+  vacina:    { rotulo: "Vacinação gratuita",    cor: "var(--cor-vacina)" },
+  castracao: { rotulo: "Campanha de castração", cor: "var(--cor-castracao)" },
+  evento:    { rotulo: "Evento / projeto",      cor: "var(--cor-evento)" }
 };
 
 const EVENTOS = [
@@ -67,6 +67,12 @@ const DIAS = ["Dom.","Seg.","Ter.","Qua.","Qui.","Sex.","Sáb."];
 const grade = document.getElementById("grade");
 const titulo = document.getElementById("titulo");
 const popup = document.getElementById("popup");
+
+// Elementos do widget flutuante
+const btnToggleCal = document.getElementById("btnToggleCal");
+const modalCalendario = document.getElementById("modalCalendario");
+const widgetCalendario = document.getElementById("widgetCalendario");
+
 const hoje = new Date();
 let ano = hoje.getFullYear(), mes = hoje.getMonth();
 let fecharTimer = null, celulaAtiva = null;
@@ -168,10 +174,35 @@ function fechar() {
   if (celulaAtiva) { celulaAtiva.classList.remove("ativo"); celulaAtiva = null; }
 }
 
+// Abre ou fecha o modal do calendário ao clicar no ícone flutuante
+btnToggleCal.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const estaAberto = modalCalendario.classList.toggle("aberto");
+  btnToggleCal.setAttribute("aria-expanded", estaAberto);
+  if (!estaAberto) fechar();
+});
+
+// Mantém o pop-up de detalhes aberto enquanto o mouse estiver sobre ele
 popup.addEventListener("mouseenter", () => clearTimeout(fecharTimer));
 popup.addEventListener("mouseleave", agendarFechar);
-document.addEventListener("click", e => { if (!popup.contains(e.target)) fechar(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });
+
+// Fecha tanto o calendário quanto o pop-up ao clicar fora
+document.addEventListener("click", (e) => {
+  if (!widgetCalendario.contains(e.target) && !popup.contains(e.target)) {
+    modalCalendario.classList.remove("aberto");
+    btnToggleCal.setAttribute("aria-expanded", "false");
+    fechar();
+  }
+});
+
+// Fecha tudo ao pressionar a tecla ESC
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    fechar();
+    modalCalendario.classList.remove("aberto");
+    btnToggleCal.setAttribute("aria-expanded", "false");
+  }
+});
 
 document.getElementById("anterior").onclick = () => { mes--; if (mes < 0) { mes = 11; ano--; } render(); };
 document.getElementById("proximo").onclick = () => { mes++; if (mes > 11) { mes = 0; ano++; } render(); };
