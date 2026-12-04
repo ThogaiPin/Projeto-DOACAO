@@ -491,10 +491,8 @@ button.seta-carrossel {
 ========================================= */
 
 .documentos-doacao {
-    width: 90%;
-    max-width: 1200px;
-    margin: 30px auto;
-    padding: 40px;
+    width: 100%;
+    padding: 30px;
 }
 
 .documentos-doacao h2 {
@@ -504,7 +502,7 @@ button.seta-carrossel {
 }
 
 .introducao-documentos {
-    margin-bottom: 30px;
+    margin-bottom: 25px;
     color: var(--texto-suave);
     line-height: 1.6;
     text-align: center;
@@ -521,13 +519,14 @@ button.seta-carrossel {
 
     background-color: var(--creme);
     border: 1px solid var(--borda);
-    border-left: 6px solid var(--verde-medio);
-    border-radius: 12px;
+    border-left: 5px solid var(--verde-medio);
+    border-radius: 10px;
 }
 
 .item-documento h3 {
-    margin-top: 0;
+    margin: 0 0 10px;
     color: var(--verde-titulo);
+    font-size: 18px;
 }
 
 .item-documento p {
@@ -538,6 +537,7 @@ button.seta-carrossel {
 
 .observacao-documentos {
     margin-top: 25px;
+    margin-bottom: 0;
     padding: 15px;
 
     background-color: var(--creme);
