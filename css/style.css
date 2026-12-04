@@ -150,7 +150,7 @@ main {
     width: 100%;
     max-width: 1000px;
     margin: 0 auto;
-    padding: 140px 20px 30px;
+    padding: 200px 20px 30px;
 }
 
 section {
@@ -2189,5 +2189,167 @@ button.btn-icone-cal:hover {
     button.btn-icone-cal {
         width: 44px;
         height: 44px;
+    }
+}
+
+
+/* =====================================
+   CENTRAL DE NOTÍCIAS DO DOACÃO
+===================================== */
+
+section.central-noticias {
+    position: fixed;
+    top: 132px;
+    left: 22px;
+    right: 88px;
+    z-index: 950;
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    box-sizing: border-box;
+    height: 48px;
+    margin: 0;
+    padding: 8px 14px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #DCE7D5;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(53, 72, 58, 0.08);
+
+    overflow: hidden;
+}
+
+.noticias-identificacao {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+
+    color: #3F6748;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.noticias-ponto {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #DC4B45;
+}
+
+.noticias-janela {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.noticias-trilho {
+    display: flex;
+    align-items: center;
+    width: max-content;
+
+    animation: deslizar-noticias 42s linear infinite;
+}
+
+.noticia {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 9px;
+
+    padding-right: 60px;
+    margin-right: 20px;
+
+    color: #35483A;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.categoria-noticia {
+    padding: 5px 8px;
+    border-radius: 5px;
+
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+}
+
+.categoria-noticia.adocao {
+    background-color: #DCE7D5;
+    color: #3F6748;
+}
+
+.categoria-noticia.doacao {
+    background-color: #FFF0D9;
+    color: #925A13;
+}
+
+.categoria-noticia.saude {
+    background-color: #E4EDF8;
+    color: #365B83;
+}
+
+.categoria-noticia.novidades {
+    background-color: #F3E7F4;
+    color: #744A79;
+}
+
+.categoria-noticia.cuidado {
+    background-color: #FFF0D9;
+    color: #922213;
+}
+
+@keyframes deslizar-noticias {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Pausa a faixa quando o mouse estiver sobre ela */
+.central-noticias:hover .noticias-trilho {
+    animation-play-state: paused;
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+    section.central-noticias {
+        top: 152px;
+        left: 16px;
+        right: 78px;
+    }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+    section.central-noticias {
+        top: 190px;
+        left: 12px;
+        right: 12px;
+        height: 44px;
+        gap: 10px;
+        padding: 6px 10px;
+    }
+
+    .noticias-identificacao {
+        font-size: 11px;
+    }
+
+    .noticia {
+        font-size: 12px;
+    }
+}
+
+/* Respeita usuários que preferem menos movimento */
+@media (prefers-reduced-motion: reduce) {
+    .noticias-trilho {
+        animation: none;
     }
 }
