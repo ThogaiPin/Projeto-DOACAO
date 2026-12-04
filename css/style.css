@@ -1417,7 +1417,546 @@ footer {
     }
 }
 
-HEAD
+/* =========================================
+   25. PÁGINA DE SUPORTE
+========================================= */
+
+body.pagina-suporte {
+    --verde-suave: #DCE7D3;
+    --verde-claro: #EDF2E7;
+    --creme: #F8F7EF;
+    --branco: #FFFFFF;
+    --verde: #557C5B;
+    --verde-escuro: #3F6047;
+    --texto: #344338;
+    --texto-suave: #6F796F;
+    --borda: #E3E7DC;
+    --sombra: 0 14px 35px rgba(57, 78, 55, 0.07);
+    line-height: 1.6;
+}
+
+body.pagina-suporte a {
+    text-decoration: none;
+}
+
+body.pagina-suporte main {
+    width: min(1160px, calc(100% - 40px));
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 150px 0 70px;
+}
+
+/* Remove o estilo genérico de cartão branco das <section> internas do suporte */
+body.pagina-suporte main > section.section,
+body.pagina-suporte main > section.lower-grid {
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+}
+
+/* APRESENTAÇÃO DO SUPORTE (HERO) */
+
+body.pagina-suporte .hero {
+    min-height: 350px;
+    padding: clamp(28px, 5vw, 58px);
+    margin-bottom: 0;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 30px;
+    overflow: hidden;
+    background: linear-gradient(125deg, var(--branco), #F1F3E9);
+    border: 1px solid var(--borda);
+    border-radius: 26px;
+    box-shadow: var(--sombra);
+}
+
+body.pagina-suporte .eyebrow {
+    display: inline-block;
+    color: var(--verde);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+body.pagina-suporte .hero h1 {
+    max-width: 600px;
+    margin: 6px 0 13px;
+    color: var(--verde-escuro);
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.13;
+    letter-spacing: -0.035em;
+}
+
+body.pagina-suporte .hero-copy > p {
+    max-width: 520px;
+    margin: 0 0 22px;
+    color: var(--texto-suave);
+}
+
+body.pagina-suporte main h2 {
+    margin: 0 0 8px;
+    color: var(--verde-escuro);
+    font-size: clamp(22px, 2.5vw, 29px);
+    line-height: 1.25;
+}
+
+/* BARRA DE PESQUISA */
+
+body.pagina-suporte .search {
+    max-width: 610px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px;
+    background: var(--branco);
+    border: 1px solid #DCE3D6;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(63, 96, 71, 0.06);
+}
+
+body.pagina-suporte .search > span {
+    padding-left: 10px;
+    color: var(--verde);
+    font-size: 27px;
+    line-height: 1;
+}
+
+body.pagina-suporte .search input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 5px;
+    border: 0;
+    outline: 0;
+    color: var(--texto);
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+}
+
+body.pagina-suporte .search input:focus-visible {
+    outline: 2px solid var(--verde);
+    outline-offset: 2px;
+}
+
+body.pagina-suporte .search button,
+body.pagina-suporte .contact-button {
+    margin: 0;
+    border: 0;
+    border-radius: 9px;
+    padding: 13px 20px;
+    color: var(--branco);
+    background: var(--verde);
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+body.pagina-suporte .search button:hover,
+body.pagina-suporte .contact-button:hover {
+    background: var(--verde-escuro);
+    transform: translateY(-1px);
+}
+
+body.pagina-suporte .search-hint {
+    margin: 9px 0 0;
+    color: #8A9388;
+    font-size: 11px;
+}
+
+/* ILUSTRAÇÃO DO CACHORRO */
+
+body.pagina-suporte .hero-art {
+    position: relative;
+    min-height: 230px;
+    display: grid;
+    place-items: center;
+}
+
+body.pagina-suporte .paw-circle {
+    position: absolute;
+    top: 0;
+    right: 5%;
+    width: 90px;
+    height: 90px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--verde);
+    background: var(--verde-claro);
+    font-size: 38px;
+    transform: rotate(12deg);
+}
+
+body.pagina-suporte .pet-card {
+    width: min(310px, 100%);
+    min-height: 205px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    text-align: center;
+    border: 1px solid #E5EADF;
+    border-radius: 22px;
+    background: var(--verde-claro);
+    transform: rotate(-3deg);
+    z-index: 1;
+}
+
+body.pagina-suporte .pet-card .brand-logo {
+    width: 78px;
+    height: 78px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+body.pagina-suporte .pet-card strong {
+    color: var(--verde-escuro);
+    font-size: 16px;
+}
+
+body.pagina-suporte .pet-card small {
+    max-width: 230px;
+    color: var(--texto-suave);
+    font-size: 11px;
+}
+
+body.pagina-suporte .floating-paw {
+    position: absolute;
+    color: var(--verde);
+    font-size: 28px;
+}
+
+body.pagina-suporte .paw-one {
+    left: 1%;
+    bottom: 12%;
+    transform: rotate(-18deg);
+}
+
+body.pagina-suporte .paw-two {
+    right: 3%;
+    bottom: 7%;
+    font-size: 35px;
+}
+
+/* SEÇÃO DE OPÇÕES DE AJUDA */
+
+body.pagina-suporte .section {
+    margin-top: 56px;
+    margin-bottom: 0;
+}
+
+body.pagina-suporte .section-heading {
+    margin-bottom: 22px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+body.pagina-suporte .section-heading h2 {
+    margin-top: 5px;
+}
+
+body.pagina-suporte .section-heading > p {
+    max-width: 350px;
+    margin: 0 0 5px;
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+body.pagina-suporte .help-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+}
+
+body.pagina-suporte .help-card {
+    min-height: 220px;
+    padding: 25px 22px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border: 1px solid var(--borda);
+    border-radius: 17px;
+    background: var(--branco);
+    box-shadow: 0 7px 22px rgba(57, 78, 55, 0.035);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+body.pagina-suporte .help-card:hover {
+    transform: translateY(-4px);
+    border-color: #BDCFB7;
+    box-shadow: var(--sombra);
+}
+
+body.pagina-suporte .card-icon {
+    width: 45px;
+    height: 45px;
+    margin-bottom: 17px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    color: var(--verde-escuro);
+    background: var(--verde-claro);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+body.pagina-suporte .help-card h3 {
+    margin: 0 0 7px;
+    color: var(--verde-escuro);
+    font-size: 16px;
+}
+
+body.pagina-suporte .help-card p {
+    margin: 0 0 16px;
+    color: var(--texto-suave);
+    font-size: 12.5px;
+    line-height: 1.6;
+}
+
+body.pagina-suporte .card-link {
+    margin-top: auto;
+    color: var(--verde);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* PERGUNTAS FREQUENTES E CONTATO */
+
+body.pagina-suporte .lower-grid {
+    margin-top: 24px;
+    margin-bottom: 0;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+body.pagina-suporte .panel {
+    padding: clamp(22px, 3vw, 32px);
+    border: 1px solid var(--borda);
+    border-radius: 19px;
+    background: var(--branco);
+    box-shadow: 0 7px 22px rgba(57, 78, 55, 0.035);
+    scroll-margin-top: 130px;
+}
+
+body.pagina-suporte .panel-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+body.pagina-suporte .panel-title h2 {
+    margin-top: 5px;
+    font-size: 24px;
+}
+
+body.pagina-suporte .panel-symbol {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--verde);
+    background: var(--verde-claro);
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* PERGUNTAS EXPANSÍVEIS */
+
+body.pagina-suporte .faq-item {
+    border-bottom: 1px solid var(--borda);
+}
+
+body.pagina-suporte .faq-item:last-child {
+    border-bottom: 0;
+}
+
+body.pagina-suporte .faq-item summary {
+    position: relative;
+    padding: 16px 28px 16px 0;
+    color: var(--texto);
+    font-size: 13.5px;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+}
+
+body.pagina-suporte .faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+body.pagina-suporte .faq-item summary::after {
+    content: "+";
+    position: absolute;
+    right: 3px;
+    top: 12px;
+    color: var(--verde);
+    font-size: 22px;
+    font-weight: normal;
+}
+
+body.pagina-suporte .faq-item[open] summary::after {
+    content: "−";
+}
+
+body.pagina-suporte .faq-item p {
+    margin: 0;
+    padding: 0 20px 17px 0;
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+body.pagina-suporte .no-results {
+    padding: 14px;
+    color: var(--texto-suave);
+    background: var(--verde-claro);
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+/* CONTATO */
+
+body.pagina-suporte .contact-panel {
+    background: linear-gradient(145deg, var(--branco), var(--verde-claro));
+}
+
+body.pagina-suporte .contact-panel h2 {
+    margin-top: 6px;
+    font-size: 25px;
+}
+
+body.pagina-suporte .contact-intro {
+    margin: 0 0 22px;
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+body.pagina-suporte .contact-list {
+    display: grid;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+body.pagina-suporte .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+body.pagina-suporte .contact-icon {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    color: var(--verde-escuro);
+    background: var(--verde-suave);
+    font-size: 21px;
+}
+
+body.pagina-suporte .contact-row div {
+    display: grid;
+    gap: 2px;
+}
+
+body.pagina-suporte .contact-row strong {
+    color: var(--verde-escuro);
+    font-size: 13px;
+}
+
+body.pagina-suporte .contact-row a,
+body.pagina-suporte .contact-row div > span {
+    color: var(--texto-suave);
+    font-size: 12.5px;
+    overflow-wrap: anywhere;
+}
+
+body.pagina-suporte .contact-row a:hover {
+    color: var(--verde-escuro);
+    text-decoration: underline;
+}
+
+body.pagina-suporte .contact-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+body.pagina-suporte .demo-note {
+    margin: 12px 0 0;
+    color: #8A9388;
+    font-size: 10.5px;
+}
+
+/* ACESSIBILIDADE */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* RESPONSIVIDADE DO SUPORTE */
+
+@media (max-width: 960px) {
+    body.pagina-suporte .hero {
+        grid-template-columns: 1fr;
+    }
+
+    body.pagina-suporte .help-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body.pagina-suporte .lower-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    body.pagina-suporte main {
+        width: calc(100% - 30px);
+        padding: 180px 0 50px;
+    }
+
+    body.pagina-suporte .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    body.pagina-suporte .help-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body.pagina-suporte .search {
+        flex-wrap: wrap;
+    }
+
+    body.pagina-suporte .search button {
+        width: 100%;
+    }
+}
 
 
 /* =========================================
@@ -1868,6 +2407,27 @@ HEAD
 }
 
 /* =========================================
+   AJUSTE RESPONSIVO PARA O CABEÇALHO DO SITE
+========================================= */
+@media (max-width: 900px) {
+    .widget-calendario {
+        top: 152px; /* Acompanha a quebra de linha do menu em tablets */
+    }
+}
+
+@media (max-width: 600px) {
+    .widget-calendario {
+        top: 138px; /* Acompanha a altura do cabeçalho compacto no celular */
+        right: 12px;
+    }
+
+    button.btn-icone-cal {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* =========================================
    WIDGET FLUTUANTE DO CALENDÁRIO PET
 ========================================= */
 
@@ -2169,25 +2729,4 @@ button.btn-icone-cal:hover {
 .popup a:hover {
     color: var(--verde-titulo);
     text-decoration: underline;
-}
-
-/* =========================================
-   AJUSTE RESPONSIVO PARA O CABEÇALHO DO SITE
-========================================= */
-@media (max-width: 900px) {
-    .widget-calendario {
-        top: 152px; /* Acompanha a quebra de linha do menu em tablets */
-    }
-}
-
-@media (max-width: 600px) {
-    .widget-calendario {
-        top: 138px; /* Acompanha a altura do cabeçalho compacto no celular */
-        right: 12px;
-    }
-
-    button.btn-icone-cal {
-        width: 44px;
-        height: 44px;
-    }
 }
