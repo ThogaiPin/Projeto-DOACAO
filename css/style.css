@@ -2729,7 +2729,6 @@ button.btn-icone-cal:hover {
 .popup a:hover {
     color: var(--verde-titulo);
     text-decoration: underline;
-<<<<<<< HEAD
 }
 
 /* =========================================
@@ -2914,6 +2913,3 @@ section.central-noticias {
         animation: none;
     }
 }
-=======
-}
->>>>>>> 240418b86ada16e629ec33ed51ca046899f50ea2
